@@ -7,6 +7,8 @@ import * as model from "./Model.js";
 
 export default class Manager {
     private secretKey: string;
+    private callbackUpgrade: model.IcallbackUpgrade;
+    private messageSizeMax: number;
     private intervalTimePing: number;
     private clientList: model.Iclient[];
     private handleReceiveDataList: model.IhandleReceiveData[];
@@ -187,6 +189,23 @@ export default class Manager {
                 maskingKeyStart = 10;
             }
 
+            let fragmentSize = 0;
+
+            for (let a = 0; a < client.fragmentList.length; a++) {
+                fragmentSize += client.fragmentList[a].length;
+            }
+
+            if (fragmentSize + payloadLength > this.messageSizeMax) {
+                helperSrc.writeLog("@cimo/websocket - Server - Manager.ts - handleFrame()", `Client ${clientId} message size exceeds limit.`);
+
+                client.buffer = Buffer.alloc(0);
+                client.fragmentList = [];
+
+                this.clientDisconnection(clientId);
+
+                return;
+            }
+
             const payloadStart = maskingKeyStart + 4;
             const frameLength = payloadStart + payloadLength;
 
@@ -265,6 +284,12 @@ export default class Manager {
                 return;
             }
 
+            if (!this.callbackUpgrade(request)) {
+                socket.end("HTTP/1.1 401 Unauthorized\r\n\r\n");
+
+                return;
+            }
+
             socket.write(this.responseHeader(request).join("\r\n"));
 
             const clientId = this.clientConnection(socket);
@@ -330,8 +355,16 @@ export default class Manager {
         });
     };
 
-    constructor(server: model.IhttpServer.Server | model.IhttpsServer.Server, secretKeyValue: string, intervalTimePingValue = 5000) {
+    constructor(
+        server: model.IhttpServer.Server | model.IhttpsServer.Server,
+        secretKeyValue: string,
+        callbackUpgradeValue: model.IcallbackUpgrade,
+        messageSizeMaxValue: number,
+        intervalTimePingValue = 5000
+    ) {
         this.secretKey = secretKeyValue;
+        this.callbackUpgrade = callbackUpgradeValue;
+        this.messageSizeMax = messageSizeMaxValue;
         this.intervalTimePing = intervalTimePingValue;
         this.clientList = [];
         this.handleReceiveDataList = [];

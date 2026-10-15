@@ -33,7 +33,7 @@ import * as ControllerTest from "../controller/Test";
 
 ...
 
-const cwsServer = new CwsServer(server, "secret-key");
+const cwsServer = new CwsServer(server, "secret-key", (request) => Ca.checkCookie(request.headers["cookie"]), 30 * 1024 * 1024);
 
 ControllerTest.websocket(cwsServer);
 

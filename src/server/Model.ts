@@ -28,6 +28,10 @@ export interface IhandleReceiveData {
     callback: IcallbackReceiveData<TreceiveData>;
 }
 
+export interface IcallbackUpgrade {
+    (request: Http.IncomingMessage): boolean;
+}
+
 export interface IcallbackHandleFrame {
     (clientOpCode: number, clientFragmentList: Buffer[]): void;
 }
