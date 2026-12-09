@@ -1,6 +1,6 @@
 {
     "name": "@cimo/websocket",
-    "version": "1.5.75",
+    "version": "1.5.76",
     "description": "Websocket (server/client). Light, fast and secure.",
     "author": "cimo",
     "license": "MIT",
@@ -20,19 +20,19 @@
     "dependencies": {},
     "devDependencies": {
         "@types/node": "25.3.0",
-        "@typescript-eslint/parser": "8.65.0",
-        "@typescript-eslint/eslint-plugin": "8.65.0",
+        "@typescript-eslint/parser": "8.75.0",
+        "@typescript-eslint/eslint-plugin": "8.75.0",
         "typescript": "5.7.2",
         "prettier": "3.4.2",
-        "eslint": "10.10.0",
+        "eslint": "10.16.0",
         "eslint-plugin-prettier": "5.5.6"
     },
     "overrides": {},
     "files": [
         "./dist/"
     ],
-    "main": "./dist/Main.js",
-    "types": "./dist/Main.d.ts",
+    "main": "./dist/src/Main.js",
+    "types": "./dist/src/Main.d.ts",
     "keywords": [
         "websocket",
         "api",

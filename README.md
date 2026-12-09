@@ -26,7 +26,7 @@ Writed with native Typescript code and no dependencies are used.
 ```
 ...
 
-import { CwsServer } from "@cimo/websocket/dist/src/Main";
+import { CwsServer } from "@cimo/websocket/dist/src/Main.js";
 
 // Source
 import * as ControllerTest from "../controller/Test";
@@ -44,7 +44,7 @@ ControllerTest.websocket(cwsServer);
 ```
 ...
 
-import { CwsServer } from "@cimo/websocket/dist/src/Main";
+import { CwsServer } from "@cimo/websocket/dist/src/Main.js";
 
 ...
 
@@ -64,7 +64,7 @@ export const websocket = (cwsServer: CwsServer, cp: Cp) => {
 ```
 ...
 
-import { CwsClient } from "@cimo/websocket/dist/src/Main";
+import { CwsClient } from "@cimo/websocket/dist/src/Main.js";
 
 ...
 
